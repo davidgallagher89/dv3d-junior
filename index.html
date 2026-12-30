@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#1d2b53" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/png" href="./icon-192.png" />
+    <link rel="apple-touch-icon" href="./icon-512.png" />
+    <title>DV3D Junior — Laboratorio 3D</title>
+    <script type="module" crossorigin src="./index-VxvkdAMN.js"></script>
+    <link rel="stylesheet" crossorigin href="./index-DdCxCx6L.css">
+  </head>
+  <body>
+    <div id="app" class="app-shell">
+      <!-- TOP BAR -->
+      <header class="top-bar">
+        <div class="brand">
+          <img src="./icon-192.png" alt="" class="brand-icon" width="36" height="36" />
+          <div class="brand-text">
+            <strong>DV3D Junior</strong>
+            <span id="projectTitleBadge">La Mia Casetta</span>
+          </div>
+        </div>
+
+        <nav class="top-actions" aria-label="Azioni principali">
+          <button id="btnKits" type="button" class="pill-btn pill-primary">🏠 Modelli</button>
+          <button id="btnUndo" type="button" class="pill-btn" aria-label="Annulla" title="Annulla" disabled>↩️</button>
+          <button id="btnRedo" type="button" class="pill-btn" aria-label="Ripeti" title="Ripeti" disabled>↪️</button>
+          <button id="btnMulti" type="button" class="pill-btn" aria-pressed="false" title="Tocca più pezzi insieme">☑️ Più Pezzi</button>
+          <button id="btnUnion" type="button" class="pill-btn pill-accent" title="Unisci i pezzi selezionati">🧩 Unisci</button>
+          <button id="btnCarve" type="button" class="pill-btn pill-danger" title="Scava tutti i pezzi Buco">🕳️ Scava</button>
+          <button id="btnSnap" type="button" class="pill-btn" title="Calamita griglia">🧲 1 cm</button>
+          <button id="btnPhoto" type="button" class="pill-btn" title="Scatta una foto 3D">📷 Foto</button>
+          <button id="btnProjects" type="button" class="pill-btn">💾 Progetti</button>
+          <button id="btnInstallPwa" type="button" class="pill-btn pill-install" hidden>📲 Installa App</button>
+        </nav>
+      </header>
+
+      <!-- MAIN WORKSPACE -->
+      <main class="workspace">
+        <!-- LEFT SHAPE DOCK -->
+        <aside class="shape-dock" aria-label="Forme 3D">
+          <div class="dock-title">Forme</div>
+          <div id="shapeList" class="shape-list"></div>
+        </aside>
+
+        <!-- 3D VIEWPORT -->
+        <section class="viewport-wrap" aria-label="Area 3D">
+          <div id="viewport3d" class="viewport3d"></div>
+
+          <!-- QUICK CAMERA PILLS -->
+          <div class="cam-pills" role="group" aria-label="Viste camera">
+            <button type="button" class="cam-btn" data-cam="iso">3D</button>
+            <button type="button" class="cam-btn" data-cam="front">Davanti</button>
+            <button type="button" class="cam-btn" data-cam="side">Lato</button>
+            <button type="button" class="cam-btn" data-cam="top">Alto</button>
+          </div>
+
+          <!-- HELPFUL KID HINT / TOAST -->
+          <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+          <!-- FLOATING BOTTOM INSPECTOR (ONLY WHEN PIECE SELECTED) -->
+          <section id="inspectorBar" class="inspector-bar" aria-label="Modifica pezzo selezionato" hidden>
+            <div class="insp-top">
+              <div class="insp-title-row">
+                <strong id="inspName">Cubo</strong>
+                <span id="inspDims" class="insp-badge">6 × 6 × 6 cm</span>
+              </div>
+              <div class="insp-quick-btns">
+                <button id="btnRotate45" type="button" class="mini-btn" title="Ruota di 45 gradi">🔄 45°</button>
+                <button id="btnDropFloor" type="button" class="mini-btn" title="Appoggia a terra">⬇️ Terra</button>
+                <button id="btnDuplicate" type="button" class="mini-btn" title="Copia pezzo">📋 Copia</button>
+                <button id="btnToggleHole" type="button" class="mini-btn mini-hole" title="Trasforma in Buco per scavare">🕳️ Buco</button>
+                <button id="btnDelete" type="button" class="mini-btn mini-del" aria-label="Elimina pezzo" title="Elimina">🗑️</button>
+              </div>
+            </div>
+
+            <div id="steppersRow" class="steppers-row">
+              <div class="stepper" data-dim="w">
+                <span class="stepper-lbl">Largh.</span>
+                <div class="stepper-ctrl">
+                  <button type="button" class="step-btn" data-delta="-1" aria-label="Riduci larghezza">−</button>
+                  <output id="valW">6</output>
+                  <button type="button" class="step-btn" data-delta="1" aria-label="Aumenta larghezza">+</button>
+                </div>
+              </div>
+              <div class="stepper" data-dim="h">
+                <span class="stepper-lbl">Altezza</span>
+                <div class="stepper-ctrl">
+                  <button type="button" class="step-btn" data-delta="-1" aria-label="Riduci altezza">−</button>
+                  <output id="valH">6</output>
+                  <button type="button" class="step-btn" data-delta="1" aria-label="Aumenta altezza">+</button>
+                </div>
+              </div>
+              <div class="stepper" data-dim="d">
+                <span class="stepper-lbl">Prof.</span>
+                <div class="stepper-ctrl">
+                  <button type="button" class="step-btn" data-delta="-1" aria-label="Riduci profondità">−</button>
+                  <output id="valD">6</output>
+                  <button type="button" class="step-btn" data-delta="1" aria-label="Aumenta profondità">+</button>
+                </div>
+              </div>
+              <div class="stepper" data-dim="y">
+                <span class="stepper-lbl">Da terra</span>
+                <div class="stepper-ctrl">
+                  <button type="button" class="step-btn" data-delta="-1" aria-label="Abbassa">−</button>
+                  <output id="valY">0</output>
+                  <button type="button" class="step-btn" data-delta="1" aria-label="Alza">+</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="swatchRow" class="swatch-row" role="group" aria-label="Colori e materiali"></div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <!-- DIALOG: MODELLI GUIDATI ("SFIDE") -->
+    <dialog id="dlgKits" class="modal-dlg" closedby="any" aria-labelledby="dlgKitsTitle">
+      <div class="dlg-head">
+        <h2 id="dlgKitsTitle">🏠 Scegli un Modello di Partenza</h2>
+        <button type="button" class="dlg-close" data-close-dlg="dlgKits" aria-label="Chiudi">✕</button>
+      </div>
+      <p class="dlg-sub">Tocca un modello per costruirlo o modificarlo come vuoi tu!</p>
+      <div id="kitsGrid" class="kits-grid"></div>
+    </dialog>
+
+    <!-- DIALOG: I MIEI PROGETTI & ESPORTA PER PAPÀ -->
+    <dialog id="dlgProjects" class="modal-dlg" closedby="any" aria-labelledby="dlgProjTitle">
+      <div class="dlg-head">
+        <h2 id="dlgProjTitle">💾 I Miei Progetti</h2>
+        <button type="button" class="dlg-close" data-close-dlg="dlgProjects" aria-label="Chiudi">✕</button>
+      </div>
+
+      <div class="save-box">
+        <input id="inpProjectName" type="text" placeholder="Nome del tuo progetto (es. Castello)..." maxlength="40" />
+        <button id="btnSaveProject" type="button" class="pill-btn pill-primary">💾 Salva Ora</button>
+      </div>
+
+      <div class="dad-export-row">
+        <button id="btnExportSTL" type="button" class="pill-btn pill-accent">🎁 Esporta STL (Stampa 3D / Papà)</button>
+        <button id="btnExportJson" type="button" class="pill-btn">📄 Scarica Copia (.json)</button>
+      </div>
+
+      <div id="savedList" class="saved-list"></div>
+    </dialog>
+
+  </body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "name": "DV3D Junior — Laboratorio 3D",
+  "short_name": "DV3D Junior",
+  "description": "Progettazione 3D facile e divertente per tablet: forme 3D, colori, unisci e scava!",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#131c3a",
+  "theme_color": "#1d2b53",
+  "lang": "it",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,13 +1,13 @@
 {
-  "name": "DV3D Junior — Laboratorio 3D",
-  "short_name": "DV3D Junior",
-  "description": "Progettazione 3D facile e divertente per tablet: forme 3D, colori, unisci e scava!",
+  "name": "DV3D Bricks — Costruzioni 3D",
+  "short_name": "DV3D Bricks",
+  "description": "CAD 3D per mattoncini ad incastro, personaggi e ambientazioni su tablet!",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#131c3a",
-  "theme_color": "#1d2b53",
+  "background_color": "#0f172a",
+  "theme_color": "#1e3a8a",
   "lang": "it",
   "icons": [
     {

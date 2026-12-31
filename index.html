@@ -11,8 +11,8 @@
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/png" href="./icon-192.png" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
-  <script type="module" crossorigin src="./index-Jn-7UQc1.js"></script>
-  <link rel="stylesheet" crossorigin href="./index-BhuVEY-c.css">
+  <script type="module" crossorigin src="./index-CG3LEtAg.js"></script>
+  <link rel="stylesheet" crossorigin href="./index-DYBZship.css">
 </head>
 <body>
   <div id="app">
@@ -38,9 +38,11 @@
           <button id="btnRedo" class="btn-icon-round" aria-label="Ripeti" title="Ripeti">↪️</button>
         </div>
         <button id="btnMulti" class="btn-pill btn-ghost" title="Seleziona più pezzi insieme">☑️ <span>Più Pezzi</span></button>
+        <button id="btnDayNight" class="btn-icon-round" aria-label="Giorno o Notte" title="Cambia Giorno / Notte">🌙</button>
         <button id="btnPhoto" class="btn-icon-round" aria-label="Scatta foto" title="Scatta foto PNG">📷</button>
-        <button id="btnProjects" class="btn-pill btn-emerald" title="Salva o apri i tuoi progetti">💾 <span>Salva Progetto</span></button>
+        <button id="btnProjects" class="btn-pill btn-emerald" title="Salva o apri i tuoi progetti">💾 <span>Salva</span></button>
         <button id="btnRestart" class="btn-pill btn-coral" title="Ricomincia da capo e scegli una nuova ambientazione">🔄 <span>Ricomincia</span></button>
+        <button id="btnPlayMode" class="btn-pill btn-play" title="Entra in Modalità Gioca e attiva le tue magie!">🎮 <span>Gioca!</span></button>
         <button id="btnInstall" class="btn-pill btn-pink hidden" title="Installa app sul tablet">📲 <span>Installa</span></button>
       </div>
     </header>
@@ -67,6 +69,17 @@
       <!-- VIEWPORT 3D -->
       <section class="viewport-wrap">
         <div id="canvasHost" class="canvas-host"></div>
+
+        <!-- LAYER FUMETTI 3D PARLANTI -->
+        <div id="bubblesLayer" class="bubbles-layer" aria-hidden="true"></div>
+
+        <!-- BARRA MODALITÀ GIOCA (MONDO GIOCABILE A TUTTO SCHERMO!) -->
+        <div id="playHud" class="play-hud hidden" aria-label="Controlli Modalità Gioca">
+          <button id="btnExitPlay" class="btn-pill btn-amber">🔨 <span>Torna a Costruire</span></button>
+          <button id="btnTriggerAll" class="btn-pill btn-play">⚡ <span>Attiva Tutte le Magie!</span></button>
+          <button id="btnPlayNight" class="btn-pill btn-ghost">🌙 <span>Notte</span></button>
+          <button id="btnPlaySound" class="btn-icon-round" aria-label="Attiva o disattiva suoni" title="Suoni ON/OFF">🔊</button>
+        </div>
 
         <!-- VISTE CAMERA + CONTATORE -->
         <div class="cam-bar">
@@ -98,6 +111,7 @@
               <button id="actDown" class="act-btn act-green" title="Abbassa di 1 piastra">⬇️ <span>Giù</span></button>
               <button id="actDrop" class="act-btn act-teal" title="Appoggia sui mattoncini sotto">🧲 <span>Appoggia</span></button>
               <button id="actClone" class="act-btn act-amber" title="Duplica e impila sopra">📋 <span>Clona</span></button>
+              <button id="actMagic" class="act-btn act-magic" title="Dai un'azione magica quando lo tocchi in Gioca!">⚡ <span>Magia</span></button>
               <button id="actEditFig" class="act-btn act-purple hidden" title="Modifica personaggio">✏️ <span>Modifica</span></button>
               <button id="actDelete" class="act-btn act-red" title="Elimina selezionati">🗑️ <span>Elimina</span></button>
             </div>
@@ -227,6 +241,32 @@
         <button id="btnSaveBeforeRestart" class="btn-pill btn-emerald">💾 Salva Prima</button>
       </div>
       <div id="restartEnvCards" class="cards-grid"></div>
+    </div>
+  </dialog>
+
+  <!-- MODALE 6: REGOLA MAGICA INTERATTIVA (MONDO GIOCABILE) -->
+  <dialog id="dlgMagic" class="modal modal-wide" closedby="any">
+    <div class="modal-head">
+      <h2 id="magicModalTitle">⚡ Regola Magica — Quando tocco questo pezzo...</h2>
+      <button class="modal-close" data-close aria-label="Chiudi">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="mf-section-label">1. Scegli cosa succede quando lo tocchi in 🎮 Gioca!</div>
+      <div id="magicActionsGrid" class="magic-grid"></div>
+
+      <div class="magic-speech-box">
+        <div class="mf-section-label">2. Fumetto & Voce (opzionale — cosa dice?)</div>
+        <input id="magicTextInput" class="mf-name-input" type="text" maxlength="60" placeholder="Scrivi una frase divertente (es. All'attacco! o 3, 2, 1... Decollo!)" />
+        <div id="magicPhraseChips" class="mf-chips" style="margin-top:8px;"></div>
+      </div>
+
+      <div class="magic-footer">
+        <button id="btnRemoveMagic" class="btn-pill btn-danger">🗑️ Togli Magia</button>
+        <div class="magic-footer-right">
+          <button id="btnSaveMagic" class="btn-pill btn-emerald">✅ Salva Regola</button>
+          <button id="btnSaveAndPlay" class="btn-pill btn-play">🎮 Salva e Prova Subito!</button>
+        </div>
+      </div>
     </div>
   </dialog>
 

@@ -11,8 +11,8 @@
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/png" href="./icon-192.png" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
-  <script type="module" crossorigin src="./index-aULl6Y4w.js"></script>
-  <link rel="stylesheet" crossorigin href="./index-CQAQjFDe.css">
+  <script type="module" crossorigin src="./index-Jn-7UQc1.js"></script>
+  <link rel="stylesheet" crossorigin href="./index-BhuVEY-c.css">
 </head>
 <body>
   <div id="app">
@@ -39,7 +39,8 @@
         </div>
         <button id="btnMulti" class="btn-pill btn-ghost" title="Seleziona più pezzi insieme">☑️ <span>Più Pezzi</span></button>
         <button id="btnPhoto" class="btn-icon-round" aria-label="Scatta foto" title="Scatta foto PNG">📷</button>
-        <button id="btnProjects" class="btn-pill btn-emerald" title="Salva o carica creazioni">💾 <span>Progetti</span></button>
+        <button id="btnProjects" class="btn-pill btn-emerald" title="Salva o apri i tuoi progetti">💾 <span>Salva Progetto</span></button>
+        <button id="btnRestart" class="btn-pill btn-coral" title="Ricomincia da capo e scegli una nuova ambientazione">🔄 <span>Ricomincia</span></button>
         <button id="btnInstall" class="btn-pill btn-pink hidden" title="Installa app sul tablet">📲 <span>Installa</span></button>
       </div>
     </header>
@@ -190,7 +191,7 @@
   <!-- MODALE 4: PROGETTI & ESPORTAZIONE -->
   <dialog id="dlgProjects" class="modal" closedby="any">
     <div class="modal-head">
-      <h2>💾 Le Mie Costruzioni</h2>
+      <h2>💾 Salva e Apri i Tuoi Progetti</h2>
       <button class="modal-close" data-close aria-label="Chiudi">✕</button>
     </div>
     <div class="modal-body">
@@ -208,6 +209,24 @@
         </label>
         <button id="btnClearAll" class="btn-pill btn-danger">🧹 Svuota Baseplate</button>
       </div>
+    </div>
+  </dialog>
+
+  <!-- MODALE 5: RICOMINCIA DA CAPO & SCEGLI NUOVA AMBIENTAZIONE -->
+  <dialog id="dlgRestart" class="modal" closedby="any">
+    <div class="modal-head">
+      <h2>🔄 Ricomincia da Capo</h2>
+      <button class="modal-close" data-close aria-label="Chiudi">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="restart-banner">
+        <div>
+          <strong>Scegli la nuova ambientazione vuota da cui ripartire!</strong>
+          <div class="restart-sub">Tutti i mattoncini sulla baseplate verranno rimossi. Vuoi prima salvare questa costruzione?</div>
+        </div>
+        <button id="btnSaveBeforeRestart" class="btn-pill btn-emerald">💾 Salva Prima</button>
+      </div>
+      <div id="restartEnvCards" class="cards-grid"></div>
     </div>
   </dialog>
 
